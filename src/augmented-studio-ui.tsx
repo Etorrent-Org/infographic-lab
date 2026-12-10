@@ -73,7 +73,7 @@ const fontStacks: Record<BrandProfile["fontFamily"], string> = {
 export function getInitialTheme(): ThemeMode {
   const stored = localStorage.getItem("infographic-lab-augmented-theme");
   if (stored === "light" || stored === "dark") return stored;
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "dark";
 }
 
 export function formatDate(value: string) {

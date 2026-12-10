@@ -3,3 +3,5 @@ dist/
 .env
 .env.local
 .vite/
+
+/src/vendor/et-design-system/

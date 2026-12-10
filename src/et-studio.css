@@ -1,0 +1,172 @@
+/* Adaptateur Infographic Lab vers ET Design System.
+   Les couleurs des rendus et exports restent independantes. */
+
+.studio-app.et-root {
+  --ui-bg: var(--et-background);
+  --ui-canvas: var(--et-background);
+  --ui-surface: var(--et-card);
+  --ui-surface-2: var(--et-card);
+  --ui-surface-3: var(--et-card-muted);
+  --ui-border: var(--et-border);
+  --ui-border-strong: var(--et-input-border);
+  --ui-text: var(--et-foreground);
+  --ui-muted: var(--et-muted-foreground);
+  --ui-soft: color-mix(
+    in oklab,
+    var(--et-muted-foreground) 70%,
+    var(--et-foreground)
+  );
+  --ui-accent: var(--et-primary) !important;
+  --ui-accent-soft: color-mix(
+    in srgb, var(--et-primary) 14%, transparent
+  ) !important;
+  --ui-accent-strong: color-mix(
+    in srgb, var(--et-primary) 90%, var(--et-foreground)
+  ) !important;
+  --ui-success: var(--et-success);
+  --ui-warning: var(--et-warning);
+  --ui-danger: var(--et-danger);
+  --ui-shadow: var(--et-shadow-card);
+  --ui-shadow-soft: var(--et-shadow-card);
+  font-family: var(--et-font-sans);
+  background: var(--ui-bg);
+  color: var(--ui-text);
+}
+
+.studio-app.et-root .studio-header {
+  background: var(--et-card);
+  border-color: var(--et-border);
+}
+
+.studio-app.et-root .studio-inspector {
+  background: var(--et-sidebar);
+  border-color: var(--et-border);
+}
+
+.studio-app.et-root .studio-stage {
+  background: var(--et-background);
+}
+
+.studio-app.et-root .studio-product-copy strong {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: .06em;
+}
+
+.studio-app.et-root .studio-product-copy span {
+  color: var(--ui-soft);
+  font-family: var(--et-font-jp);
+}
+
+.studio-app.et-root :is(
+  .studio-header-button,
+  .studio-theme-toggle,
+  .studio-secondary,
+  .studio-inspector-tabs button,
+  .studio-view-tabs button,
+  .studio-export-actions button,
+  .studio-intent-grid button,
+  .studio-life-editor-launch button
+) {
+  border-radius: var(--et-radius-sm);
+}
+
+.studio-app.et-root :is(
+  .studio-inspector-tabs,
+  .studio-stage-toolbar,
+  .studio-stage-footer
+) {
+  background: var(--et-card);
+  border-color: var(--et-border);
+}
+
+.studio-app.et-root :is(
+  .studio-inspector-tabs button.active,
+  .studio-view-tabs button.active,
+  .studio-intent-grid button.active
+) {
+  background: var(--ui-accent-soft);
+  border-color: var(--ui-accent);
+  color: var(--ui-text);
+}
+
+.studio-app.et-root :is(
+  .studio-primary,
+  .studio-export-actions .studio-export-pack,
+  .studio-project-open,
+  .studio-dialog-primary
+) {
+  --et-action-bg: color-mix(
+    in srgb, var(--et-primary) 84%, black
+  );
+  background: var(--et-action-bg);
+  border: 1px solid var(--et-action-bg);
+  color: var(--et-primary-foreground);
+  border-radius: var(--et-radius-sm);
+  box-shadow: none;
+}
+
+.studio-app.et-root :is(
+  .studio-primary,
+  .studio-export-actions .studio-export-pack,
+  .studio-project-open,
+  .studio-dialog-primary
+):hover:not(:disabled) {
+  background: color-mix(
+    in srgb, var(--et-primary) 90%, black
+  );
+  border-color: var(--et-primary);
+  color: var(--et-primary-foreground);
+  box-shadow: none;
+}
+
+.studio-app.et-root :is(
+  button, a, input, textarea, select, summary
+):focus-visible {
+  outline: 2px solid var(--et-focus);
+  outline-offset: 2px;
+}
+
+.studio-app.et-root .live-dot {
+  background: var(--et-success);
+  box-shadow: none;
+}
+
+.studio-app.et-root :is(
+  .life-editor-dialog,
+  .life-editor-dialog-header,
+  .life-editor-dialog iframe
+) {
+  background: var(--et-card);
+  color: var(--et-foreground);
+  border-color: var(--et-border);
+}
+
+.studio-app.et-root .life-editor-dialog {
+  border-radius: var(--et-radius-lg);
+  max-height: 96dvh;
+}
+
+.studio-app.et-root .life-editor-dialog-header button {
+  background: var(--et-card-muted);
+  color: var(--et-foreground);
+  border-color: var(--et-input-border);
+  border-radius: var(--et-radius-sm);
+}
+
+.studio-app.et-root .studio-life-editor-launch button {
+  background: var(--ui-accent-soft);
+  color: var(--et-foreground);
+  border: 1px solid var(--et-primary);
+  min-height: 44px;
+  padding: 8px 14px;
+}
+
+@media (max-width: 850px) {
+  .studio-app.et-root .et-seal {
+    width: 34px;
+    height: 34px;
+    padding: 4px;
+    font-size: 11px;
+  }
+}
