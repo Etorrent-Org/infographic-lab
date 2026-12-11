@@ -1,3 +1,4 @@
+import { EtSeal } from "./vendor/et-design-system/react/index.mjs";
 import { createUniqueId } from "./unique-id.ts";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { generateInfographic, getProviders, regenerateInfographicItem, reviewInfographic } from "./api";
@@ -22,6 +23,7 @@ import {
   type AugmentedProjectState,
   type LocalProjectRecord,
 } from "./augmented";
+import { LifeEditorEmbed, lifeEditorUrl } from "./LifeEditorEmbed";
 import { MarkdownView } from "./MarkdownView";
 import { MermaidView } from "./MermaidView";
 import { ProjectLibraryModal } from "./ProjectLibraryModal";
@@ -92,6 +94,7 @@ export function AugmentedStudioV2() {
   const [projectName, setProjectName] = useState("Sans titre");
   const [createdAt, setCreatedAt] = useState(() => new Date().toISOString());
   const [libraryOpen, setLibraryOpen] = useState(false);
+  const [lifeEditorOpen, setLifeEditorOpen] = useState(false);
   const [libraryVersion, setLibraryVersion] = useState(0);
   const [exporting, setExporting] = useState(false);
   const [mermaidSvg, setMermaidSvg] = useState<string | null>(null);
@@ -479,13 +482,13 @@ export function AugmentedStudioV2() {
     : "Aucun moteur";
 
   return (
-    <main className="studio-app" data-theme={theme} style={{ "--brand-accent": brand.accent } as CSSProperties}>
-      <header className="studio-header">
+    <main className={`studio-app et-root ${theme === "light" ? "et-theme-light" : "zen-glass"}`} data-theme={theme} style={{ "--brand-accent": brand.accent } as CSSProperties}>
+      <header className="studio-header et-glass-chrome">
         <div className="studio-product">
-          <div className="studio-product-mark">IL</div>
+          <EtSeal />
           <div className="studio-product-copy">
             <strong>Infographic Lab</strong>
-            <span>Augmented Studio</span>
+            <span>Atelier de création · 創る</span>
           </div>
         </div>
 
@@ -517,7 +520,7 @@ export function AugmentedStudioV2() {
 
       <div className="studio-workbench">
         <aside className="studio-inspector">
-          <nav className="studio-inspector-tabs" aria-label="Outils de composition">
+          <nav className="studio-inspector-tabs et-glass-chrome" aria-label="Outils de composition">
             {panelOptions.map((panel) => (
               <button key={panel.value} type="button" className={activePanel === panel.value ? "active" : ""} onClick={() => setActivePanel(panel.value)}>
                 <span>{panel.number}</span>
@@ -526,7 +529,7 @@ export function AugmentedStudioV2() {
             ))}
           </nav>
 
-          <div className="studio-inspector-scroll">
+          <div className="studio-inspector-scroll et-glass-panel">
             {activePanel === "brief" && (
               <section className="studio-inspector-section">
                 <div className="studio-section-title">
@@ -540,6 +543,10 @@ export function AugmentedStudioV2() {
                   <textarea value={sourceText} onChange={(event) => setSourceText(event.target.value)} maxLength={12000} placeholder="Collez votre texte, vos notes ou votre raisonnement…" />
                   <small>{sourceText.length.toLocaleString("fr-FR")} / 12 000</small>
                 </label>
+                {lifeEditorUrl && <div className="studio-life-editor-launch">
+                  <button type="button" onClick={() => setLifeEditorOpen(true)}>✎ Ouvrir Life Editor</button>
+                  <small>Rédiger et mettre en forme le texte, puis appliquer au brief.</small>
+                </div>}
 
                 <div className="studio-field-group">
                   <span className="studio-field-label">Objectif</span>
@@ -655,9 +662,9 @@ export function AugmentedStudioV2() {
           </div>
         </aside>
 
-        <section className="studio-stage">
+        <section className="studio-stage et-glass-panel">
           <div className="studio-stage-toolbar">
-            <div className="studio-view-tabs">
+            <div className="studio-view-tabs et-glass-chrome">
               {viewOptions.map((option) => <button key={option.value} type="button" className={view === option.value ? "active" : ""} onClick={() => setView(option.value)} disabled={!result}><span>{option.short}</span>{option.label}</button>)}
             </div>
             <div className="studio-stage-badges">
@@ -669,10 +676,10 @@ export function AugmentedStudioV2() {
           <div className="studio-stage-scroll">
             {!result ? (
               <div className="studio-stage-empty">
-                <div className="studio-empty-mark">IL</div>
-                <h1>Une idée, plusieurs représentations.</h1>
-                <p>Commencez par le Brief. Le même modèle alimentera l'infographie, Mermaid, la mindmap et le document Markdown.</p>
-                <button type="button" onClick={() => setActivePanel("brief")}>Ouvrir le Brief</button>
+                <div className="studio-empty-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="20" y="7" width="34" height="42" rx="8" stroke="currentColor" strokeWidth="1.5"/><rect x="8" y="17" width="34" height="40" rx="8" stroke="currentColor" strokeWidth="1.5"/><path d="M16 28h18M16 35h18M16 42h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg></div>
+                <h1>Donnez forme à vos idées.</h1>
+                <p>Écrire · Structurer · Visualiser — un même modèle, quatre représentations.</p>
+                <button type="button" className="et-glass-control" onClick={() => lifeEditorUrl ? setLifeEditorOpen(true) : setActivePanel("brief")}>{lifeEditorUrl ? "✎ Commencer à écrire" : "Ouvrir le Brief"}</button>
               </div>
             ) : (
               <div className="studio-output-shell">
@@ -707,6 +714,13 @@ export function AugmentedStudioV2() {
         </section>
       </div>
 
+      {lifeEditorOpen && <LifeEditorEmbed
+        documentId={projectId ?? "brouillon"}
+        title={projectName}
+        markdown={sourceText}
+        onApply={(value) => { setSourceText(value); setLifeEditorOpen(false); }}
+        onClose={() => setLifeEditorOpen(false)}
+      />}
       {libraryOpen && (
         <ProjectLibraryModal
           records={library}

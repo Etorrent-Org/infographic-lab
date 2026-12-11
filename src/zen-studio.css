@@ -1,0 +1,64 @@
+/* Unique adapter for the studio: old experimental passes are no longer imported. */
+.studio-app.et-root.zen-glass { background:var(--et-glass-bg); --ui-muted:var(--et-glass-muted); --ui-soft:var(--et-glass-muted); --ui-border:var(--et-glass-edge); }
+.studio-app.et-root.zen-glass .studio-header { flex:0 0 60px; min-height:60px; margin:12px 12px 0; gap:14px; padding-inline:16px; background:var(--et-glass-surface); border-color:var(--et-glass-edge); border-radius:18px; }
+.studio-app.et-root.zen-glass .studio-product { gap:11px; }
+.studio-app.et-root.zen-glass .studio-product-copy strong { font-size:15px; letter-spacing:.025em; }
+.studio-app.et-root.zen-glass .studio-workbench { grid-template-columns:clamp(370px,30vw,444px) minmax(0,1fr); gap:12px; padding:12px; }
+.studio-app.et-root.zen-glass .studio-inspector { display:grid; grid-template-columns:66px minmax(0,1fr); grid-template-rows:minmax(0,1fr); gap:10px; min-height:0; background:transparent; border:0; overflow:visible; }
+.studio-app.et-root.zen-glass .studio-inspector-tabs { display:flex; flex-direction:column; justify-content:flex-start; gap:8px; padding:7px; background:var(--et-glass-surface); border:1px solid var(--et-glass-edge); border-radius:18px; }
+.studio-app.et-root.zen-glass .studio-inspector-tabs button { flex:0 0 auto; width:100%; min-height:52px; border:1px solid transparent; border-radius:11px; padding:6px 2px; font-size:11px; line-height:1.2; color:var(--et-glass-muted); }
+.studio-app.et-root.zen-glass .studio-inspector-tabs button.active { background:var(--et-glass-active); border-color:#d18b83; color:var(--et-glass-light); box-shadow:inset 0 1px rgba(255,255,255,.25); }
+.studio-app.et-root.zen-glass .studio-inspector-scroll { min-width:0; min-height:0; padding:0; overflow:auto; background:var(--et-glass-surface); border-radius:20px; }
+.studio-app.et-root.zen-glass .studio-inspector-section { padding:18px 16px 24px; background:none; border:0; box-shadow:none; }
+.studio-app.et-root.zen-glass .studio-section-title { margin-bottom:16px; }
+.studio-app.et-root.zen-glass .studio-section-title h2 { font-size:22px; line-height:1.15; }
+.studio-app.et-root.zen-glass .studio-section-title p { font-size:13px; line-height:1.55; }
+.studio-app.et-root.zen-glass :is(.studio-field-label,.studio-field>span) { font-size:11px; color:var(--et-glass-muted); }
+.studio-app.et-root.zen-glass .studio-source-field textarea { min-height:96px; line-height:1.5; font-size:14px; }
+.studio-app.et-root.zen-glass :is(.studio-source-field textarea,.studio-project-title input,.studio-inspector select) { background:rgba(13,19,29,.28); border-color:var(--et-glass-edge); border-radius:10px; }
+.studio-app.et-root.zen-glass .studio-life-editor-launch { display:grid; grid-template-columns:minmax(0,1fr); gap:7px; margin-block:12px 18px; }
+.studio-app.et-root.zen-glass .studio-life-editor-launch button { width:100%; min-height:44px; font-size:13px; color:var(--et-glass-light); background:var(--et-glass-control); border:1px solid #d18b83; border-radius:12px; box-shadow:inset 0 1px rgba(255,255,255,.22); }
+.studio-app.et-root.zen-glass .studio-life-editor-launch small { opacity:1; font-size:12px; color:var(--et-glass-muted); }
+.studio-app.et-root.zen-glass .studio-intent-grid { gap:8px; }
+.studio-app.et-root.zen-glass .studio-intent-grid button { min-width:0; min-height:64px; padding:10px; text-align:left; font-size:13px; border-radius:12px; background:var(--et-glass-control); border-color:var(--et-glass-edge); }
+.studio-app.et-root.zen-glass .studio-intent-grid small { font-size:11px; line-height:1.35; color:var(--et-glass-muted); }
+.studio-app.et-root.zen-glass .studio-intent-grid button.active { background:var(--et-glass-active); border-color:#d18b83; }
+.studio-app.et-root.zen-glass .studio-provider-picker { grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); }
+.studio-app.et-root.zen-glass .studio-provider-picker button { min-width:0; min-height:44px; }
+.studio-app.et-root.zen-glass :is(.studio-primary,.studio-export-actions .studio-export-pack) { min-height:44px; border-color:#d78c81; background:var(--et-glass-action); color:#fff; border-radius:12px; box-shadow:inset 0 1px rgba(255,255,255,.23),0 6px 16px rgba(0,0,0,.2); }
+.studio-app.et-root.zen-glass :is(.studio-header-button,.studio-theme-toggle) { background:var(--et-glass-control); border-color:var(--et-glass-edge); border-radius:11px; color:var(--et-glass-light); }
+.studio-app.et-root.zen-glass .studio-stage { background:linear-gradient(160deg,rgba(12,18,27,.45),rgba(18,23,31,.65)); border-radius:20px; overflow:hidden; }
+.studio-app.et-root.zen-glass .studio-stage-toolbar { flex:0 0 auto; min-height:64px; width:100%; gap:10px; padding:10px 14px; background:transparent; border-bottom:0; }
+.studio-app.et-root.zen-glass .studio-view-tabs { width:max-content; max-width:100%; min-width:0; overflow:auto; padding:4px; border-radius:999px; background:var(--et-glass-control); border-color:var(--et-glass-edge); box-shadow:inset 0 1px rgba(255,255,255,.25),0 8px 18px #0003; }
+.studio-app.et-root.zen-glass .studio-view-tabs button { min-height:34px; flex:0 0 auto; border-radius:999px; padding:0 13px; font-size:12px; color:var(--et-glass-muted); }
+.studio-app.et-root.zen-glass .studio-view-tabs button.active { background:var(--et-glass-active); color:var(--et-glass-light); box-shadow:inset 0 0 0 1px #d18b83; }
+.studio-app.et-root.zen-glass .studio-stage-scroll { background:transparent; }
+.studio-app.et-root.zen-glass .studio-stage-empty { min-height:100%; align-content:center; padding:20px; gap:15px; background:radial-gradient(ellipse at 50% 43%,rgba(149,173,207,.12),transparent 55%); }
+.studio-app.et-root.zen-glass .studio-empty-mark { width:80px; height:80px; border-radius:24px; background:var(--et-glass-control); border:1px solid var(--et-glass-edge); box-shadow:var(--et-glass-shadow); color:var(--et-glass-light); }
+.studio-app.et-root.zen-glass .studio-empty-mark svg { width:52px; height:52px; }
+.studio-app.et-root.zen-glass .studio-stage-empty h1 { font-size:clamp(25px,2.6vw,42px); line-height:1.12; font-weight:650; letter-spacing:-.035em; }
+.studio-app.et-root.zen-glass .studio-stage-empty p { font-size:14px; max-width:46ch; color:var(--et-glass-muted); }
+.studio-app.et-root.zen-glass .studio-stage-empty button { min-height:44px; padding:10px 22px; font-size:13px; border-radius:999px; background:var(--et-glass-control); border-color:var(--et-glass-edge); color:var(--et-glass-light); }
+.studio-app.et-root.zen-glass .studio-stage-footer { background:var(--et-glass-surface); }
+/* Fixed overlay does not participate in flex or grid layout. Both themes. */
+.studio-app.et-root .life-editor-overlay { position:fixed; inset:0; z-index:5000; display:grid; place-items:center; padding:clamp(8px,2vw,24px); background:rgba(8,12,19,.68); }
+.studio-app.et-root .life-editor-dialog { width:min(1100px,100%); height:min(850px,100%); min-width:0; min-height:0; max-height:100%; margin:0; border-radius:22px; overflow:hidden; display:flex; flex-direction:column; }
+.studio-app.et-root .life-editor-dialog iframe { flex:1 1 0; width:100%; min-height:0; min-width:0; }
+.studio-app.et-root.zen-glass .life-editor-dialog { background:#242b35; border:1px solid #9caabd80; box-shadow:0 30px 90px #0008,inset 0 1px #ffffff40; }
+.studio-app.et-root.zen-glass .life-editor-dialog-header { flex:0 0 auto; background:var(--et-glass-surface); }
+@supports (backdrop-filter:blur(1px)) { .studio-app.et-root.zen-glass .life-editor-overlay { backdrop-filter:blur(12px); } }
+@media (min-width:851px) and (max-width:1100px) { .studio-app.et-root.zen-glass .studio-workbench { grid-template-columns:350px minmax(0,1fr); } .studio-app.et-root.zen-glass .studio-inspector { grid-template-columns:62px minmax(0,1fr); } }
+@media (max-width:850px) {
+  .studio-app.et-root.zen-glass .studio-header { margin:8px; padding:8px 10px; }
+  .studio-app.et-root.zen-glass .studio-workbench { grid-template-columns:minmax(0,1fr); gap:10px; padding:8px; overflow:visible; }
+  .studio-app.et-root.zen-glass .studio-inspector { display:flex; flex-direction:column; min-height:0; }
+  .studio-app.et-root.zen-glass .studio-inspector-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); position:static; flex:auto; }
+  .studio-app.et-root.zen-glass .studio-inspector-scroll { overflow:visible; }
+  .studio-app.et-root.zen-glass .studio-stage { min-height:500px; }
+  .studio-app.et-root.zen-glass .studio-stage-scroll { min-height:420px; padding:16px; }
+  .studio-app.et-root.zen-glass .studio-stage-toolbar { flex-wrap:wrap; }
+  .studio-app.et-root.zen-glass .studio-view-tabs { width:100%; }
+  .studio-app.et-root .life-editor-dialog { border-radius:16px; }
+}
+@media (max-width:520px) { .studio-app.et-root.zen-glass .studio-header { gap:5px; grid-template-columns:minmax(0,1fr) auto; } .studio-app.et-root.zen-glass .studio-inspector-section { padding:14px; } .studio-app.et-root.zen-glass .studio-stage-toolbar { padding:8px; } .studio-app.et-root.zen-glass .life-editor-overlay { padding:6px; } }
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more) { .studio-app.et-root.zen-glass .studio-stage,.studio-app.et-root.zen-glass .life-editor-overlay { background:#171c24; backdrop-filter:none; } }

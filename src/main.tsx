@@ -34,6 +34,15 @@ import "./ui-audit-modal-isolation";
 import "./ui-audit-final-pass.css";
 import "./ui-audit-polish.css";
 
+import "./vendor/et-design-system/styles.css";
+
+import "./et-studio.css";
+
+
+
+import "./vendor/et-design-system/zen-glass.css";
+import "./zen-studio.css";
+
 const auditMode = new URLSearchParams(window.location.search).get("visual-audit") === "1";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(

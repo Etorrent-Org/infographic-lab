@@ -1,4 +1,4 @@
-name: CI
+name: Public source CI (full ET tests in private Platform Infra)
 
 on:
   push:
@@ -21,32 +21,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Chromium for visual audit
-        run: npx playwright install --with-deps chromium
-
-      - name: Build frontend
-        run: npm run build
-
       - name: Test UUID on HTTP LAN origin
         run: node --experimental-strip-types --test tests/unique-id.test.mjs
 
       - name: Test Ollama provider gateway
         run: node --test tests/ollama-provider.test.mjs
-
-      - name: Audit every visual layout
-        run: npm run test:visual
-
-      - name: Audit rendered visuals in Chromium
-        run: npm run test:browser
-
-      - name: Upload visual audit screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: visual-audit-screenshots
-          path: artifacts/visual-audit
-          if-no-files-found: warn
-          retention-days: 7
 
       - name: Check Vibe runner syntax
         run: python -m py_compile runners/vibe/server.py

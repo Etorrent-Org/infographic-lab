@@ -542,7 +542,44 @@ function serveStatic(req, res) {
   createReadStream(file).pipe(res);
 }
 
+// Proxy interne fixe : aucune URL amont fournie par le client.
+async function serveLifeEditor(req, res) {
+  const prefix = "/life-editor/";
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    res.writeHead(405, {Allow: "GET, HEAD"}); res.end(); return;
+  }
+  if (req.url === "/life-editor") {
+    res.writeHead(308, {Location: prefix}); res.end(); return;
+  }
+  const pathname = req.url.split("?", 1)[0];
+  const suffix = pathname.slice(prefix.length);
+  if (!(suffix === "" || suffix === "config.js" || suffix === "health" || /^assets\/[A-Za-z0-9][A-Za-z0-9._-]*$/.test(suffix))) {
+    res.writeHead(404); res.end("Not found"); return;
+  }
+  try {
+    const upstream = await fetch("http://life-editor:3098/" + suffix, {
+      redirect: "error", signal: AbortSignal.timeout(10000),
+    });
+    const headers = {"Cache-Control": "no-store"};
+    for (const key of ["content-type", "x-content-type-options", "referrer-policy", "permissions-policy", "content-security-policy"]) {
+      const val = upstream.headers.get(key); if (val) headers[key] = val;
+    }
+    // La page imbriquee est servie sur la meme origine que le studio.
+    if (headers["content-security-policy"]) headers["content-security-policy"] = headers["content-security-policy"].replace(/frame-ancestors[^;]*/i, "frame-ancestors 'self'");
+    if (suffix === "" && upstream.ok) {
+      const html = (await upstream.text()).replace(/\b(src|href)=(['"])\/(config\.js|assets\/[^'"<>]+)\2/g, (_m, attr, quote, path) => attr + "=" + quote + prefix + path + quote);
+      res.writeHead(upstream.status, headers); res.end(req.method === "HEAD" ? undefined : html); return;
+    }
+    const bytes = Buffer.from(await upstream.arrayBuffer());
+    res.writeHead(upstream.status, headers); res.end(req.method === "HEAD" ? undefined : bytes);
+  } catch {
+    if (!res.headersSent) res.writeHead(502, {"Content-Type":"text/plain; charset=utf-8", "Cache-Control":"no-store"});
+    res.end("Life Editor temporairement indisponible");
+  }
+}
+
 createServer(async (req, res) => {
+  if (req.url === "/life-editor" || req.url.startsWith("/life-editor/")) return serveLifeEditor(req, res);
   if (req.method === "GET" && req.url === "/health") return sendJson(res, 200, { status: "ok", version: "augmented-preview" });
   if (req.method === "GET" && req.url === "/api/providers") return providersStatus(req, res);
   if (req.method === "POST" && req.url === "/api/generate") return generate(req, res);

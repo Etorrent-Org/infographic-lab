@@ -2,20 +2,6 @@ name: Publish Docker Hub Augmented image
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - ".dockerignore"
-      - "Dockerfile"
-      - "index.html"
-      - "package*.json"
-      - "server.mjs"
-      - "src/**"
-      - "public/**"
-      - "vite.config.*"
-      - "tsconfig*.json"
-      - ".github/workflows/publish-docker-hub-augmented.yml"
 
 permissions:
   contents: read
