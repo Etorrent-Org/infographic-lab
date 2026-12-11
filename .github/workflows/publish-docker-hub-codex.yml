@@ -2,12 +2,6 @@ name: Publish Docker Hub Codex runner
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - "runners/codex/**"
-      - ".github/workflows/publish-docker-hub-codex.yml"
 
 permissions:
   contents: read
