@@ -1,0 +1,292 @@
+/* Passe 2 — architecture UI plus premium, moins uniforme */
+
+.studio-app.et-root {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(45,62,86,.18), transparent 28%),
+    radial-gradient(circle at 18% 16%, rgba(95,108,125,.10), transparent 22%),
+    radial-gradient(circle at 86% 12%, rgba(119,88,76,.08), transparent 18%),
+    linear-gradient(180deg, #1a1d23 0%, #14171d 100%);
+}
+
+/* Fond plus calme */
+.studio-app.et-root::before {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.025), transparent 14%);
+  opacity: .75;
+}
+
+/* Header plus discret */
+.studio-app.et-root .studio-header {
+  min-height: 54px;
+  margin: 10px 12px 0;
+  padding-inline: 14px;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015)),
+    rgba(22,26,33,.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    0 10px 24px rgba(0,0,0,.18);
+}
+
+/* Espace principal mieux organisé */
+.studio-app.et-root .studio-workbench {
+  grid-template-columns: 304px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+}
+
+/* Colonne gauche : plus propre */
+.studio-app.et-root .studio-inspector {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015)),
+    rgba(20,24,31,.48);
+}
+
+/* Rail plus étroite et plus outil */
+.studio-app.et-root .studio-inspector-tabs {
+  padding: 10px 8px;
+  background: rgba(18,22,29,.36);
+  border-right: 1px solid rgba(230,235,244,.08);
+}
+
+.studio-app.et-root .studio-inspector-tabs button {
+  min-height: 44px;
+  padding: 8px 4px;
+  border-radius: 13px;
+  font-size: 11px;
+  line-height: 1.1;
+}
+
+.studio-app.et-root .studio-inspector-tabs button span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 9px;
+  opacity: .75;
+}
+
+/* Vrai panneau brief */
+.studio-app.et-root .studio-inspector-scroll {
+  padding: 10px;
+  background: transparent;
+}
+
+.studio-app.et-root .studio-inspector-section {
+  min-height: 100%;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015)),
+    rgba(24,29,37,.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.10),
+    0 10px 24px rgba(0,0,0,.16);
+}
+
+.studio-app.et-root .studio-section-title h2 {
+  font-size: 17px;
+  line-height: 1.15;
+  max-width: 18ch;
+}
+
+.studio-app.et-root .studio-section-title p {
+  font-size: 12px;
+  color: rgba(226,230,238,.72);
+}
+
+/* Champs plus sobres */
+.studio-app.et-root .studio-project-title input,
+.studio-app.et-root textarea,
+.studio-app.et-root select {
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(230,235,244,.10);
+}
+
+.studio-app.et-root textarea {
+  min-height: 84px;
+}
+
+/* Boutons objectif plus lisibles */
+.studio-app.et-root .studio-intent-grid {
+  gap: 8px;
+}
+
+.studio-app.et-root .studio-intent-grid button {
+  min-height: 74px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 10px 11px;
+}
+
+.studio-app.et-root .studio-intent-grid button strong,
+.studio-app.et-root .studio-intent-grid button b {
+  font-size: 13px;
+}
+
+/* CTA plus premium */
+.studio-app.et-root .studio-life-editor-launch button,
+.studio-app.et-root .studio-export-actions .studio-export-pack,
+.studio-app.et-root .studio-primary {
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    0 10px 22px rgba(160,58,52,.18);
+}
+
+/* Scène centrale */
+.studio-app.et-root .studio-stage {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.03), transparent 14%),
+    rgba(15,19,25,.34);
+}
+
+.studio-app.et-root .studio-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 52%, rgba(62,86,118,.10), transparent 22%),
+    linear-gradient(180deg, rgba(255,255,255,.03), transparent 12%);
+}
+
+/* Barre des vues : vraie capsule flottante */
+.studio-app.et-root .studio-view-tabs,
+.studio-app.et-root .studio-stage-toolbar {
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: 12px 12px 0;
+  padding: 4px;
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)),
+    rgba(20,24,31,.46);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    0 8px 20px rgba(0,0,0,.16);
+}
+
+.studio-app.et-root .studio-view-tabs button {
+  min-height: 34px;
+  border-radius: 11px;
+  padding: 0 12px;
+}
+
+/* Empty state : plus noble */
+.studio-app.et-root .studio-stage-scroll {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  background:
+    radial-gradient(circle at 50% 54%, rgba(48,67,92,.12), transparent 24%),
+    transparent;
+}
+
+.studio-app.et-root .studio-stage-scroll .studio-empty-state,
+.studio-app.et-root .studio-stage-scroll .studio-empty,
+.studio-app.et-root .studio-stage-scroll section:has(.studio-empty-state),
+.studio-app.et-root .studio-stage-scroll section:has(.studio-empty) {
+  max-width: 700px;
+  margin-inline: auto;
+}
+
+.studio-app.et-root .studio-stage-scroll h1,
+.studio-app.et-root .studio-stage-scroll h2 {
+  font-size: clamp(34px, 3vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -.03em;
+}
+
+.studio-app.et-root .studio-stage-scroll p {
+  max-width: 56ch;
+  margin-inline: auto;
+  color: rgba(228,232,240,.72);
+}
+
+/* Footer moins massif */
+.studio-app.et-root .studio-stage-footer {
+  min-height: 52px;
+  padding: 8px 12px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01)),
+    rgba(20,24,31,.44);
+}
+
+/* Overlay modal : vrai focus */
+.studio-app.et-root .life-editor-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(8, 10, 14, .62);
+  z-index: 220 !important;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .studio-app.et-root .life-editor-overlay {
+    backdrop-filter: blur(18px) saturate(112%);
+    -webkit-backdrop-filter: blur(18px) saturate(112%);
+  }
+}
+
+/* Fenêtre plus compacte, mieux centrée */
+.studio-app.et-root .life-editor-dialog {
+  width: min(1040px, calc(100vw - 72px));
+  max-width: min(1040px, calc(100vw - 72px));
+  max-height: min(86vh, 860px);
+  margin: auto;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)),
+    rgba(22,26,33,.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.14),
+    0 28px 80px rgba(0,0,0,.42);
+}
+
+.studio-app.et-root .life-editor-dialog-header {
+  padding: 10px 14px;
+  background: rgba(22,26,33,.78);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .studio-app.et-root .studio-workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-app.et-root .studio-inspector {
+    grid-template-columns: 58px 1fr;
+  }
+}
+
+@media (max-width: 850px) {
+  .studio-app.et-root .studio-header {
+    margin: 8px 8px 0;
+    border-radius: 16px;
+  }
+
+  .studio-app.et-root .studio-workbench {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .studio-app.et-root .studio-inspector,
+  .studio-app.et-root .studio-stage {
+    border-radius: 18px;
+  }
+
+  .studio-app.et-root .life-editor-dialog {
+    width: calc(100vw - 20px);
+    max-width: calc(100vw - 20px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 18px;
+  }
+}
