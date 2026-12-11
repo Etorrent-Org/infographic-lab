@@ -1,0 +1,222 @@
+/* Glass intensive pass — Infographic Lab preview only */
+
+.studio-app.et-root {
+  position: relative;
+  isolation: isolate;
+  background-color: #181b20;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(81, 88, 99, .38) 0%, transparent 42%),
+    radial-gradient(ellipse at 86% 14%, rgba(91, 81, 74, .26) 0%, transparent 36%),
+    radial-gradient(ellipse at 62% 83%, rgba(57, 67, 79, .36) 0%, transparent 54%),
+    linear-gradient(145deg, #252931 0%, #12151b 100%);
+}
+
+.studio-app.et-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.04), transparent 18%),
+    radial-gradient(circle at 70% 24%, rgba(255,255,255,.05), transparent 24%);
+}
+
+.studio-app.et-root > * {
+  position: relative;
+  z-index: 1;
+}
+
+.studio-app.et-root .studio-header,
+.studio-app.et-root .studio-inspector,
+.studio-app.et-root .studio-stage,
+.studio-app.et-root .studio-stage-toolbar,
+.studio-app.et-root .studio-stage-footer,
+.studio-app.et-root .studio-inspector-section,
+.studio-app.et-root .studio-view-tabs {
+  border: 1px solid rgba(230, 235, 244, .18);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(255,255,255,.04),
+    0 10px 28px rgba(0,0,0,.26);
+}
+
+.studio-app.et-root .studio-header,
+.studio-app.et-root .studio-inspector,
+.studio-app.et-root .studio-stage,
+.studio-app.et-root .studio-stage-toolbar,
+.studio-app.et-root .studio-stage-footer,
+.studio-app.et-root .studio-inspector-section {
+  background:
+    linear-gradient(145deg,
+      rgba(238,242,250,.08),
+      rgba(23,27,34,.72) 48%,
+      rgba(145,155,173,.08)
+    ),
+    rgba(21,25,32,.34);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .studio-app.et-root .studio-header,
+  .studio-app.et-root .studio-inspector,
+  .studio-app.et-root .studio-stage,
+  .studio-app.et-root .studio-stage-toolbar,
+  .studio-app.et-root .studio-stage-footer,
+  .studio-app.et-root .studio-inspector-section {
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+  }
+}
+
+.studio-app.et-root .studio-workbench {
+  gap: 14px;
+  padding: 14px;
+  background: transparent;
+}
+
+.studio-app.et-root .studio-inspector,
+.studio-app.et-root .studio-stage {
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.studio-app.et-root .studio-header {
+  margin: 12px 14px 0;
+  border-radius: 22px;
+  background-color: rgba(20,24,31,.52);
+}
+
+.studio-app.et-root .studio-inspector {
+  background-color: rgba(20,24,31,.52);
+}
+
+.studio-app.et-root .studio-stage {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255,255,255,.04), transparent 22%),
+    linear-gradient(180deg, rgba(255,255,255,.03), transparent 20%),
+    rgba(15,18,24,.42);
+}
+
+.studio-app.et-root .studio-stage-scroll {
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,.03), transparent 36%),
+    rgba(10,13,19,.18);
+}
+
+.studio-app.et-root .studio-inspector-tabs {
+  background: transparent;
+  border-right: 1px solid rgba(230,235,244,.10);
+}
+
+.studio-app.et-root .studio-inspector-tabs button,
+.studio-app.et-root .studio-view-tabs button,
+.studio-app.et-root .studio-header-button,
+.studio-app.et-root .studio-theme-toggle,
+.studio-app.et-root .studio-export-actions button,
+.studio-app.et-root .studio-life-editor-launch button,
+.studio-app.et-root .studio-intent-grid button {
+  border: 1px solid rgba(230,235,244,.14);
+  background:
+    linear-gradient(150deg, rgba(224,232,245,.10), rgba(133,148,171,.06)),
+    rgba(21,25,32,.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.15),
+    0 4px 12px rgba(0,0,0,.16);
+}
+
+.studio-app.et-root .studio-inspector-tabs button.active,
+.studio-app.et-root .studio-view-tabs button.active,
+.studio-app.et-root .studio-intent-grid button.active {
+  background:
+    linear-gradient(150deg, rgba(224,232,245,.18), rgba(133,148,171,.10)),
+    rgba(172,48,43,.16);
+  border-color: rgba(220, 127, 120, .52);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    0 6px 16px rgba(0,0,0,.22);
+}
+
+.studio-app.et-root .studio-product-mark,
+.studio-app.et-root .studio-engine-status,
+.studio-app.et-root .studio-stage-toolbar > *,
+.studio-app.et-root .studio-footer-status {
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.22));
+}
+
+.studio-app.et-root .studio-project-title input,
+.studio-app.et-root textarea,
+.studio-app.et-root select {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(230,235,244,.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+.studio-app.et-root .studio-inspector-section {
+  border-radius: 18px;
+}
+
+.studio-app.et-root .studio-export-actions .studio-export-pack,
+.studio-app.et-root .studio-life-editor-launch button {
+  background:
+    linear-gradient(135deg, rgba(201,92,83,.92), rgba(172,48,43,.94));
+  border-color: rgba(235, 163, 155, .34);
+  color: #fff8f4;
+}
+
+.studio-app.et-root .studio-export-actions .studio-export-pack:hover:not(:disabled),
+.studio-app.et-root .studio-life-editor-launch button:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.studio-app.et-root .life-editor-overlay {
+  background: rgba(8, 10, 14, .44);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .studio-app.et-root .life-editor-overlay {
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+  }
+}
+
+.studio-app.et-root .life-editor-dialog {
+  background:
+    linear-gradient(145deg,
+      rgba(238,242,250,.10),
+      rgba(23,27,34,.78) 48%,
+      rgba(145,155,173,.08)
+    ),
+    rgba(21,25,32,.48);
+  border: 1px solid rgba(230,235,244,.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    0 24px 70px rgba(0,0,0,.42);
+}
+
+.studio-app.et-root .life-editor-dialog-header {
+  background: rgba(22,26,33,.48);
+  border-bottom: 1px solid rgba(230,235,244,.10);
+}
+
+.studio-app.et-root .life-editor-dialog-header button {
+  background:
+    linear-gradient(150deg, rgba(224,232,245,.12), rgba(133,148,171,.07)),
+    rgba(21,25,32,.28);
+}
+
+@media (max-width: 850px) {
+  .studio-app.et-root .studio-header {
+    margin: 8px 8px 0;
+    border-radius: 18px;
+  }
+
+  .studio-app.et-root .studio-workbench {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .studio-app.et-root .studio-inspector,
+  .studio-app.et-root .studio-stage {
+    border-radius: 18px;
+  }
+}
