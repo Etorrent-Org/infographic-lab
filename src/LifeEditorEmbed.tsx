@@ -23,7 +23,7 @@ export function LifeEditorEmbed({ documentId, title, markdown, onApply, onClose 
   const [error, setError] = useState("");
   const editorUrl = useMemo(() => {
     try {
-      const url = new URL(lifeEditorUrl);
+      const url = new URL(lifeEditorUrl, window.location.origin);
       if (!["http:", "https:"].includes(url.protocol)) return null;
       url.searchParams.set("documentId", documentId);
       url.searchParams.set("parentOrigin", window.location.origin);
