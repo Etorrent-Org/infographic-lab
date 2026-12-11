@@ -10,7 +10,7 @@ FROM node:22-alpine AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build /app/dist ./dist
-COPY server.mjs ./server.mjs
+COPY --chmod=0644 server.mjs ./server.mjs
 USER node
 ENV PORT=3091
 EXPOSE 3091
